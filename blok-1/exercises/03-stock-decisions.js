@@ -30,24 +30,16 @@ let deliveryMessage = '';
 
 // TODO: Vul hier je if / else if / else in:
 if (stock === 0) {
-  deliveryMessage = 'Niet leverbaar'
+  deliveryMessage = 'Niet leverbaar';
+} else if (requestedQuantity <= 0) {
+  deliveryMessage = 'Ongeldig aantal';
+} else if (requestedQuantity > stock) {
+  deliveryMessage = 'Onvoldoende voorraad voor dit aantal';
+} else if (stock < 5) {
+  deliveryMessage = 'Laatste stuks! Morgen in huis';
+} else {
+  deliveryMessage = 'Direct uit voorraad leverbaar';
 }
-
-else if (requestedQuantity <= 0) { 
-  deliveryMessage = 'Ongeldig aantal'
-} 
-
-else if (requestedQuantity > stock) {
-  deliveryMessage = 'Onvoldoende voorraad voor dit aantal'
-}
-
-else if (stock < 5) {
-  deliveryMessage = 'Laatste stuks! Morgen in huis'
-}
-
-else {
-  deliveryMessage = 'Direct uit voorraad leverbaar'
-};
 
 console.log('Leverstatus:', deliveryMessage);
 
