@@ -39,13 +39,13 @@ console.log('Op voorraad:', getInStockNamesWithLoop(products));
 
 // Schrijf hieronder jouw functie en test hem met console.log:
 function calculateTotalStockValue(productList) {
-  let totalPrice = [];
+  let totalPrice = 0;
   for (const product of productList) {
-    totalPrice.push(product.price * product.stock);
+    const itemValue = product.price * product.stock
+    totalPrice += itemValue
   }
-  const sum = totalPrice.reduce((total, amount) => total + amount, 0);
-    
-  return sum
+  
+  return totalPrice
 }
 
 console.log(calculateTotalStockValue(products));
