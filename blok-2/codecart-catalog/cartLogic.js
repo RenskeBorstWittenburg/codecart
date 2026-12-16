@@ -21,7 +21,7 @@
  */
 export function getAvailableProducts(products) {
   // TODO: Pas 'true' aan zodat alleen producten met product.stock > 0 overblijven
-  return products.filter((product) => true);
+  return products.filter((product) => product.stock > 0);
 }
 
 // ============================================================================
@@ -33,7 +33,7 @@ export function getAvailableProducts(products) {
  */
 export function findProductById(products, targetId) {
   // TODO: Zoek en return het product waarbij product.id === targetId
-  return undefined;
+  return products.find((product) => product.id === targetId);
 }
 
 /**
@@ -45,7 +45,7 @@ export function searchProductsByCategory(products, categoryName) {
     return products;
   }
   // TODO: Gebruik .filter() om alleen producten met product.category === categoryName terug te geven
-  return products;
+  return products.filter((product) => product.category === categoryName);
 }
 
 // ============================================================================
@@ -61,14 +61,23 @@ export function searchProductsByCategory(products, categoryName) {
 export function getCartSummary(cartItems) {
   let itemCount = 0;
   let subtotal = 0;
+  let freeShipping = false;
 
   // TODO: Loop met `for (const item of cartItems)` door het mandje
   //       en tel quantity en (price * quantity) op.
+for (const item of cartItems) {
+    itemCount += item.quantity
+  
+  subtotal += (item.price * item.quantity)
 
+  if (subtotal >= 50) {
+    freeShipping = true 
+  }
+}
   return {
     itemCount,
     subtotal,
-    freeShipping: false // TODO: maak dit true vanaf €50,-
+    freeShipping // TODO: maak dit true vanaf €50,-
   };
 }
 
