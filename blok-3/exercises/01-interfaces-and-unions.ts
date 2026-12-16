@@ -15,6 +15,7 @@
 
 // 1. WORKED EXAMPLE: Union type + Interface met een optioneel veld
 type UserRole = 'customer' | 'admin';
+type OrderStatus = 'draft' | 'paid' | 'shipped';
 
 interface CodeCartUser {
   id: number;
@@ -33,7 +34,8 @@ function formatWelcomeBanner(user: CodeCartUser): string {
 const demoCustomer: CodeCartUser = {
   id: 1,
   email: 'starter@codecart.nl',
-  role: 'customer'
+  role: 'customer',
+  discountCode: 'KORTING10'
 };
 console.log(formatWelcomeBanner(demoCustomer));
 
@@ -46,3 +48,23 @@ console.log(formatWelcomeBanner(demoCustomer));
 //    - trackingCode?: string (optioneel!)
 // c) Schrijf een getypeerde functie 'describeOrder(order: OrderSummary): string'
 //    en test bewust wat Error Lens doet als je status: 'verloren' probeert mee te geven!
+
+interface OrderSummary {
+  orderId: string;
+  totalAmount: number;
+  status: OrderStatus;
+  trackingCode?: string;
+}
+
+function describeOrder(order: OrderSummary): string {
+  if (order.trackingCode) {
+    return `Your orderstatus is: ${order.status}`
+  }
+    return 'Orderstatus is unknown'
+}
+const statusLost: OrderSummary = {
+  orderId: 'OrderId',
+  totalAmount: 29.95,
+  status: 'shipped'
+}
+console.log(describeOrder(statusLost));
