@@ -53,6 +53,6 @@ console.log(describePayment({ ok: false, reason: 'Onvoldoende saldo' }));
 
 type StockCheckResult = { available: true; remaining: number } | { available: false; restockDate?: string };
 
-function formatStockCheck(result: StockCheckResult): string {
-  if ()
-}
+// function formatStockCheck(result: StockCheckResult): string {
+//   if ()
+// }
