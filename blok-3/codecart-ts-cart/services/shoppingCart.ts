@@ -68,6 +68,8 @@ export class ShoppingCart {
   // STAP 2 — FADED GUIDANCE: Verwijder een artikel op basis van productId
   // =========================================================================
   removeItemById(productId: number): void {
+    this.items = this.items.filter((item) => item.product.id !== productId);
+
     // TODO: Gebruik `this.items = this.items.filter(...)` zodat alleen items
     //       overblijven waarvan `item.product.id !== productId`
   }
@@ -84,8 +86,17 @@ export class ShoppingCart {
    *    en roep `return this.getFinalTotal();` aan zodat je de kortingsformule maar op 1 plek schrijft!).
    */
   applyCoupon(coupon: Coupon): number {
-    // TODO: Implementeer de controles (throw new Error), sla activeCoupon op en return het eindbedrag
-    return this.getSubtotal();
+    if (coupon.isExpired === true) {
+      throw new Error('Kortingscode is verlopen');
+    }
+    else if (this.getSubtotal() === 0) {
+      throw new Error('Winkelmandje is leeg');
+    }
+    else {
+      this.activeCoupon = coupon;
+    }// TODO: Implementeer de controles (throw new Error), sla activeCoupon op en return het eindbedrag
+    
+    return this.getFinalTotal();
   }
 
   /**
@@ -96,6 +107,18 @@ export class ShoppingCart {
    * - Zorg dat het eindbedrag nooit onder `0` duikt (bijv. met `Math.max(0, subtotal - discount)`).
    */
   getFinalTotal(): number {
+    const coupon = this.activeCoupon;
+    const subTotal = this.getSubtotal();
+
+    if (!coupon || subTotal === 0) {
+      return this.getSubtotal()
+    }
+    else if (coupon.type === 'percentage') {
+      return Math.max(0, subTotal - subTotal * (coupon.value / 100))
+    }
+    else if (coupon.type === 'fixed') {
+      return Math.max(0, subTotal - coupon.value)
+    }
     // TODO: Bereken het eindbedrag rekening houdend met `this.activeCoupon`
     return this.getSubtotal();
   }
@@ -104,6 +127,9 @@ export class ShoppingCart {
    * Geeft `true` terug als `this.getFinalTotal() >= 50`, anders `false`.
    */
   isEligibleForFreeShipping(): boolean {
+    if (this.getFinalTotal() >= 50) {
+      return true
+    }
     // TODO: Pas aan zodat bedragen vanaf €50,- recht geven op gratis verzending
     return false;
   }
