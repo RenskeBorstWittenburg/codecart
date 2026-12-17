@@ -109,6 +109,43 @@ export class CheckoutService {
    */
   async validateAndCheckout(input: CheckoutInput): Promise<OrderConfirmation> {
     // TODO: Bouw hier zelfstandig de volledige asynchrone checkout-stroom (met try / catch)!
+    try {
+      const filteredItems = input.items.filter(item => item.quantity > 0);
+      if (filteredItems.length === 0) {
+        throw new Error('Winkelmand is leeg')
+      }
+      for (const item of filteredItems) {
+        const available = await verifyStockInWarehouse(item.product.id, item.quantity);
+        if (!available) {
+          throw new Error('Geen voorraad')
+        }
+      }
+      for (const item of filteredItems) {
+        let totalAmount = item.product.price * item.quantity;
+        if (input.giftWrap === true) {
+          totalAmount += 2.95;
+          if (input.paymentMethod === 'achteraf' && totalAmount <= 250) {
+            return {
+              orderNumber: `CC-${Date.now()}`,
+              paidAmount: totalAmount,
+              status: 'confirmed',
+              message: `Bestelling bevestigd! Betaald: €${totalAmount.toFixed(2)}`
+            };
+          }
+        }
+        throw new Error('Achteraf betalen mag alleen onder €250,-')
+      }
+    }
+    catch (error) {
+      if (error instanceof Error) {
+        return {
+          orderNumber: 'N/A',
+          paidAmount: 0,
+          status: 'failed',
+          message: error.message
+        };
+      }
+    }
     return {
       orderNumber: 'N/A',
       paidAmount: 0,
@@ -116,6 +153,7 @@ export class CheckoutService {
       message: 'TODO: Implementeer validateAndCheckout in checkoutService.ts'
     };
   }
+
 
   // =========================================================================
   // DEEL 2 (STRETCH GOAL / BONUS VOOR SNELLE LOPERS)
